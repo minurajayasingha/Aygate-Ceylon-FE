@@ -10,6 +10,8 @@ export type ShopProduct = {
   category: 'Cinnamon' | 'Pepper' | 'Spices'
   image: string
   detailImage?: string
+  /** Photo on the quality variant cards; falls back to `image`. */
+  variantImage?: string
   description: string
   summary: string
   pack: string
@@ -24,8 +26,8 @@ const cinnamonSummary = 'Premium Ceylon cinnamon sourced from Sri Lanka, availab
 export const shopProducts: ShopProduct[] = [
   {
     slug: 'ceylon-cinnamon-quills', name: 'Ceylon Cinnamon Quills', short: 'Cinnamon Quills', category: 'Cinnamon',
-    image: 'product-cinnamon', detailImage: 'product-detail', description: cinnamonBlurb, summary: cinnamonSummary,
-    pack: '100g pack', forms: ['Quills'], variants: [{ code: 'H1', price: 1500 }, { code: 'H2', price: 1350 }, { code: 'C5', price: 1200 }, { code: 'M5', price: 1050 }],
+    image: 'product-cinnamon', detailImage: 'product-detail', variantImage: 'variant-cinnamon', description: cinnamonBlurb, summary: cinnamonSummary,
+    pack: '100g pack', forms: ['Quills'], variants: [{ code: 'H1', price: 1500 }, { code: 'H2', price: 1350 }, { code: 'H3', price: 1250 }, { code: 'C4', price: 1150 }, { code: 'C1', price: 1050 }],
     keywords: 'cinnamon quills sticks ceylon alba true',
   },
   {
@@ -42,7 +44,7 @@ export const shopProducts: ShopProduct[] = [
   },
   {
     slug: 'cinnamon-cut-sticks', name: 'Cinnamon Cut Sticks', short: 'Cut Sticks', category: 'Cinnamon',
-    image: 'product-cinnamon', detailImage: 'product-detail', description: 'Quills cut to 8cm for retail jars, hampers and hospitality.', summary: cinnamonSummary,
+    image: 'product-cinnamon', detailImage: 'product-detail', variantImage: 'variant-cinnamon', description: 'Quills cut to 8cm for retail jars, hampers and hospitality.', summary: cinnamonSummary,
     pack: '100g pack', forms: ['Quills'], variants: [{ code: '8cm', price: 1450 }, { code: '5cm', price: 1300 }],
     keywords: 'cinnamon cut sticks quills retail',
   },

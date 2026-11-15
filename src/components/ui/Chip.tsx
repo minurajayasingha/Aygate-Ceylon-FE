@@ -17,6 +17,23 @@ export function Tag({ children, className = '' }: { children: string; className?
   return <span className={`inline-flex h-[26px] items-center rounded-control border-[0.5px] border-gold bg-cream px-[10px] text-p6 font-light ${className}`}>{children}</span>
 }
 
+// Quality variant picker card: product photo with the grade code underneath (Figma "Rectangle 222").
+export function VariantCard({ active, image, label, className = '', ...props }: { active?: boolean; image: string; label: string } & Omit<ComponentProps<'button'>, 'children'>) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      className={`group flex h-[89px] min-w-[78px] shrink-0 flex-col rounded-control border border-gold p-[2px] pb-0 transition-[background-color,color,scale] duration-300 ease-out active:scale-95 max-lg:h-[76px] max-lg:min-w-[66px] ${
+        active ? 'bg-gold text-white' : 'text-ink hover:bg-gold/15'
+      } ${className}`}
+      {...props}
+    >
+      <img src={`/images/${image}.webp`} alt="" className="h-[66px] w-full rounded-control object-cover max-lg:h-[54px]" />
+      <span className="flex flex-1 items-center justify-center px-[4px] text-[10px] leading-[13px] font-bold whitespace-nowrap">{label}</span>
+    </button>
+  )
+}
+
 // Single-choice option button, such as product quality variants.
 export function OptionChip({ active, className = '', ...props }: { active?: boolean } & ComponentProps<'button'>) {
   return (

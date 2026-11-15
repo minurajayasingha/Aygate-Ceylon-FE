@@ -15,6 +15,7 @@ import { AccountPage } from './pages/account/AccountPage'
 import { CheckoutPage } from './pages/CheckoutPage'
 import { SearchOverlay } from './components/shop/SearchOverlay'
 import { CartDrawer } from './components/shop/CartDrawer'
+import { LegalModal } from './components/sections/LegalModal'
 
 export default function App() {
   return (
@@ -42,6 +43,7 @@ export default function App() {
     {/* Rendered once, outside the page layers, so they survive page changes. */}
     <SearchOverlay />
     <CartDrawer />
+    <LegalModal />
     </>
   )
 }

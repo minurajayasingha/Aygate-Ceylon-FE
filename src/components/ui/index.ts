@@ -1,6 +1,6 @@
 export { Button } from './Button'
 export { Eyebrow } from './Eyebrow'
-export { FilterChip, OptionChip, Tag } from './Chip'
+export { FilterChip, OptionChip, Tag, VariantCard } from './Chip'
 export { BarDots, Dots } from './Dots'
 export { SelectField, TextArea, TextField } from './Field'
 export { Icon, iconNames } from './Icon'

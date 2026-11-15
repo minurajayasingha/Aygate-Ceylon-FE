@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { detailBody, otherProducts, productTable, whyChoose } from '../data/content'
+import { detailBody, legalLinks, otherProducts, productTable, whyChoose } from '../data/content'
+import { openLegal } from '../lib/legal'
 import { findProduct, shopProducts } from '../data/shop'
 import { useShop } from '../lib/shop'
 import { useAuth } from '../lib/auth'
 import { SaveButton } from '../components/shop/ShopBits'
-import { Button, Eyebrow, Icon, OptionChip, SlideIn, TypedHeading } from '../components/ui'
+import { Button, Eyebrow, Icon, SlideIn, TypedHeading, VariantCard } from '../components/ui'
 import { ProductCard, ProductCardCompact } from '../components/sections/ProductCard'
 import { QuoteModal } from '../components/sections/QuoteModal'
 import { productSeoForSlug, useSeo } from '../seo'
@@ -103,13 +104,12 @@ export function ProductDetailPage() {
             <SlideIn i={2}>
             <p className="w-[476px] max-w-full text-p4 max-lg:hidden">{summary}</p>
             <div className="mt-[44px] max-lg:mt-[19px]"><DetailHeading>Price</DetailHeading></div>
-            <div className="mt-[16px] flex items-end gap-[12px] max-lg:mt-[19px] max-lg:gap-[14px]">
-              <p className="mb-[5px] text-p4 max-lg:mb-[4px] max-lg:text-p6">Select Quality Variants</p>
-              <div role="group" aria-label="Quality variant" className="flex items-end gap-[10px]">
-                {product.variants.map((v, i) => <OptionChip key={v.code} active={variant === i} onClick={() => setVariant(i)} className={v.code.length > 2 ? '!w-auto px-[10px]' : ''}>{v.code}</OptionChip>)}
-              </div>
+            {/* Figma Nov 12: variants became photo cards with the label above (web and mobile). */}
+            <p id="variant-label" className="mt-[21px] ml-px text-p4 max-lg:mt-[16px] max-lg:text-p6">Select Quality Variants</p>
+            <div role="group" aria-labelledby="variant-label" className="mt-[18px] flex flex-wrap gap-[6px] max-lg:mt-[12px]">
+              {product.variants.map((v, i) => <VariantCard key={v.code} active={variant === i} onClick={() => setVariant(i)} image={product.variantImage ?? product.image} label={v.code} />)}
             </div>
-            <p className="mt-[20px] text-[32px] leading-[32.3px] tracking-[0.04em] lg:-ml-[2px] max-lg:mt-[30px] max-lg:text-[20px] max-lg:leading-[20.2px]">{product.variants[variant].price.toLocaleString('en-US')} LKR +Tax <span className="align-middle text-p4 tracking-normal text-placeholder max-lg:text-p6">/ {product.pack}</span></p>
+            <p className="mt-[35px] text-[32px] leading-[32.3px] tracking-[0.04em] lg:-ml-[2px] max-lg:mt-[30px] max-lg:text-[20px] max-lg:leading-[20.2px]">{product.variants[variant].price.toLocaleString('en-US')} LKR +Tax <span className="align-middle text-p4 tracking-normal text-placeholder max-lg:text-p6">/ {product.pack}</span></p>
             <p className="mt-[9px] w-[476px] max-w-full text-p4 max-lg:mt-[12px] max-lg:text-p6">{summary}</p>
             <div className="mt-[25px] flex gap-[19px] max-lg:mt-[20px] max-lg:gap-[17px]">
               <Button onClick={buyNow} className={`w-[149px] ${buttonSm}`}>Buy Now</Button>
@@ -131,6 +131,13 @@ export function ProductDetailPage() {
             <SlideIn>
             <div className="mt-[44px] max-lg:mt-[33px]"><DetailHeading>Delivery & Shipping</DetailHeading></div>
             <p className="mt-[25px] w-[490px] max-w-full text-p4 max-lg:mt-[14px] max-lg:w-[356px] max-lg:text-p6">{detailBody}</p>
+            <div className="mt-[42px] flex gap-[37px] max-lg:mt-[24px] max-lg:gap-[28px]">
+              {legalLinks.map(({ label, doc }) => (
+                <button key={doc} type="button" onClick={() => openLegal(doc)} className="link-sweep flex items-center gap-[3px] text-p4 text-[#5e5e5e] hover:text-gold max-lg:text-p6">
+                  {label}<Icon name="arrow-up-right" size={14} className="max-lg:size-[12px]!" />
+                </button>
+              ))}
+            </div>
             </SlideIn>
           </div>
 

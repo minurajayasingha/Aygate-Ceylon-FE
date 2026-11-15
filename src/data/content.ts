@@ -193,3 +193,38 @@ export const accountTabs = [
   { id: 'payments', label: 'Payment Methods', icon: 'card' },
   { id: 'profile', label: 'Profile', icon: 'user' },
 ] as const
+
+// Terms & Conditions and Privacy Policy popups (Figma "Group 191" and "Group 190"). Sections are listed row by row.
+export const legalDocs = {
+  terms: {
+    title: 'Terms & Conditions',
+    intro: 'Please read these Terms and Conditions carefully before using our website or placing an order.',
+    sections: [
+      { icon: 'file-check', title: 'Acceptance of Terms', body: 'By accessing or using this website, you agree to be bound by these Terms and Conditions. If you do not agree, please do not use our site or services.' },
+      { icon: 'globe', title: 'Use of the Website', body: 'This website is intended for business and commercial inquiries related to Sri Lankan spices and tea. You agree to use it only for lawful purposes and in a manner that does not affect its functionality or security.' },
+      { icon: 'package', title: 'Products and Information', body: 'We strive to provide accurate and up-to-date product information, including descriptions, specifications, and availability. However, content is provided for general information only and may be updated without prior notice.' },
+      { icon: 'shopping-cart', title: 'Orders and Pricing', body: 'All orders are subject to confirmation and availability. Prices, packaging, and minimum order quantities may vary based on product type, volume, and export requirements.' },
+      { icon: 'copyright', title: 'Intellectual Property', body: 'All content on this website, including text, images, logos, and designs, is the property of Aygate Ceylon and may not be copied, reproduced, or used without our written permission.' },
+      { icon: 'scale', title: 'Limitation of Liability', body: 'Aygate Ceylon shall not be liable for any direct or indirect damages arising from the use of this website or our products, to the fullest extent permitted by law.' },
+      { icon: 'refresh-cw', title: 'Changes to Terms', body: 'We reserve the right to update or modify these Terms and Conditions at any time. Continued use of the website after changes are posted constitutes your acceptance of the revised terms.' },
+    ],
+  },
+  privacy: {
+    title: 'Privacy Policy',
+    intro: 'At Aygate Ceylon, we respect your privacy and are committed to protecting the personal information you share with us. This Privacy Policy explains how we collect, use, and safeguard your information when you use our website.',
+    sections: [
+      { icon: 'database', title: 'Information We Collect', body: 'We may collect personal information such as your name, email address, company details, and other information you provide through our contact forms, inquiries, or subscriptions.' },
+      { icon: 'settings', title: 'How We Use Your Information', body: 'Your information is used to respond to your inquiries, process business requests, provide product and service updates, and improve your experience on our website.' },
+      { icon: 'shield-check', title: 'Data Protection', body: 'We take appropriate security measures to protect your personal information from unauthorized access, alteration, disclosure, or misuse.' },
+      { icon: 'users', title: 'Information Sharing', body: 'We do not sell or rent your personal information to third parties. We may share it only with trusted service providers who assist us in operating our website and conducting our business, under strict confidentiality.' },
+      { icon: 'cookie', title: 'Cookies', body: 'Our website may use cookies to enhance your browsing experience, analyze website usage, and improve our services. You can manage cookie preferences through your browser settings.' },
+      { icon: 'clipboard-list', title: 'Policy Updates', body: 'We may update this Privacy Policy from time to time. Any changes will be published on this page with the revised date.' },
+    ],
+  },
+}
+
+// Footer and product page wording. Figma spells them "Teams & Conditions" / "Privacy Polices"; corrected here.
+export const legalLinks = [
+  { label: 'Terms & Conditions', doc: 'terms' },
+  { label: 'Privacy Policy', doc: 'privacy' },
+] as const
