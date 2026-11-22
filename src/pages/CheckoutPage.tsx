@@ -1,7 +1,7 @@
 import { RedirectOnce } from '../components/layout/RedirectOnce'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { findProduct, formatLKR, pricing, totals, variantPrice, type DeliveryId } from '../data/shop'
+import { findProduct, formatLKR, pricing, totals, variantLabel, variantPrice, type DeliveryId } from '../data/shop'
 import { useAuth } from '../lib/auth'
 import { useShop, type Address, type Payment } from '../lib/shop'
 import { Button, Eyebrow, Icon } from '../components/ui'
@@ -213,7 +213,7 @@ export function CheckoutPage() {
                   <img src={`/images/${p.image}.webp`} alt="" className="size-[64px] rounded-field object-cover" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-serif text-h5 font-semibold">{p.name}</p>
-                    <p className="text-p7 font-light text-placeholder">{l.variant} · {p.pack}</p>
+                    <p className="text-p7 font-light text-placeholder">{variantLabel(p, l.variant)}</p>
                     <div className="mt-[8px] flex items-center justify-between">
                       <QtyStepper small value={l.qty} label={p.name} onChange={(n) => shop.setQty(l.slug, l.variant, n)} />
                       <span className="text-p5 font-medium">{formatLKR(variantPrice(p, l.variant) * l.qty)}</span>

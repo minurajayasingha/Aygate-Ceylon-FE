@@ -12,6 +12,7 @@ const creamPages = ['/products/', '/login', '/register', '/account', '/checkout'
 export function Header() {
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const { user } = useAuth()
   const { cartCount, saved, openDrawer, setSearchOpen } = useShop()
   const onCream = creamPages.some((p) => pathname.startsWith(p))
@@ -23,10 +24,24 @@ export function Header() {
     setOpen(false)
   }, [pathname])
 
+  // Desktop header stays on screen; once the page moves, the pill rides up and gets a tint so it reads over any section.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const glassTint = scrolled
+    ? onCream ? 'bg-ivory/75 glass-pill-light' : 'bg-[rgb(15_14_14/0.42)]'
+    : onCream ? 'bg-white/30 glass-pill-light' : 'bg-white/[0.07]'
+
   return (
-    <header className={`absolute inset-x-0 top-0 z-30 ${text}`}>
-      <div className="relative mx-auto h-[120px] max-w-[1440px] max-lg:h-[70px]">
-        <Logo tone={onCream ? 'dark' : 'light'} className={`absolute top-[65px] left-[64px] h-[55px] w-[198px] max-lg:left-[18px] max-lg:h-[35px] max-lg:w-[126px] ${onCream ? 'max-lg:top-[21px]' : 'max-lg:top-[29px]'}`} />
+    // Mobile: scrolls away with the page. Desktop: fixed glass pill (Figma Home, "Rectangle 234").
+    <header className={`absolute inset-x-0 top-0 z-30 lg:pointer-events-none lg:fixed ${text}`}>
+      <div className={`relative mx-auto h-[120px] max-w-[1440px] transition-transform duration-500 ease-out motion-reduce:transition-none max-lg:h-[70px] lg:[&>*]:pointer-events-auto ${scrolled ? 'lg:-translate-y-[46px]' : ''}`}>
+        <div aria-hidden className={`absolute top-[62px] right-[51px] left-[43px] hidden h-[61px] glass-pill transition-colors duration-500 lg:block ${glassTint}`} />
+        <Logo tone={onCream ? 'dark' : 'light'} className={`absolute top-[72px] left-[64px] h-[42px] w-[150px] max-lg:left-[18px] max-lg:h-[35px] max-lg:w-[126px] ${onCream ? 'max-lg:top-[21px]' : 'max-lg:top-[29px]'}`} />
 
         <nav aria-label="Main" className="absolute top-[82px] left-[391px] hidden h-[21px] w-[735px] lg:block">
           {navLinks.map(({ label, to, left }) => {

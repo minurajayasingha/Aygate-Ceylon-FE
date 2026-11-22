@@ -46,7 +46,7 @@ export const footerBlurb = 'Aygate Ceylon connects selected Sri Lankan agricultu
 
 export const stats = [
   { icon: 'sri-lanka', iconSize: 42, label: 'Product Origin', value: 'Sri Lankan' },
-  { icon: 'leaf', iconSize: 38, label: 'Core Products', value: 'Cinnamon · Pepper · Tea' },
+  { icon: 'leaf', iconSize: 38, label: 'Products', value: 'True Cinnamon · Pepper · Tea' },
   { icon: 'box', iconSize: 38, label: 'Supply Model', value: 'Bulk · Private Label · Retail' },
   { icon: 'documents', iconSize: 34, label: 'Documentation', value: 'Available on request' },
 ]
@@ -94,14 +94,14 @@ export const originList = ['Authentic Sri Lankan origin', 'Distinctive product c
 export type Service = { title: string; text: string; image: string; mobileWidth?: number }
 
 export const homeServices: Service[] = [
-  { title: 'Bulk Supply', text: 'Selected Sri Lankan products in buyer-defined quantities, grades and forms.', image: 'service-bulk' },
+  { title: 'Bulk Supply', text: 'Selected Sri Lankan products in quantities, grades and forms defined by the buyer.', image: 'service-bulk' },
   { title: 'Sourcing Support', text: 'Need a product or specification that is not listed? Tell us what you need.', image: 'service-sourcing' },
   { title: 'Private Label', text: 'Where available, discuss product selection, packaging and labelling for your brand.', image: 'service-private-label' },
 ]
 
 export const exportServices: Service[] = [
   ...homeServices,
-  { title: 'Packing', text: 'Discuss bulk or consumer-ready packing for the target market.', image: 'service-packing', mobileWidth: 230 },
+  { title: 'Packing', text: 'Discuss bulk or retail packing ready for the target market.', image: 'service-packing', mobileWidth: 230 },
   { title: 'Shipping Support', text: 'Coordinate export documentation and shipping arrangements within agreed scope.', image: 'landscape' },
 ]
 
@@ -114,7 +114,7 @@ export const traceServices: Service[] = [
 // The mobile Export screen in Figma uses these titles instead of the desktop ones.
 export const exportServicesMobile: Service[] = [
   ...traceServices,
-  { title: 'Packing', text: 'Discuss bulk or consumer-ready packing for the target market.', image: 'service-packing', mobileWidth: 230 },
+  { title: 'Packing', text: 'Discuss bulk or retail packing ready for the target market.', image: 'service-packing', mobileWidth: 230 },
   { title: 'Shipping Support', text: 'Coordinate export documentation and shipping arrangements within agreed scope.', image: 'landscape' },
 ]
 
@@ -126,16 +126,19 @@ export const qualitySteps = [
   { n: 3, title: 'Monitor', text: 'Supplier performance is monitored over time.', iconX: 56, textX: 169 },
 ]
 
+// Quality page certificate list. Only the Certificate of Incorporation is real; the other rows reuse it until Aygate sends the rest.
+const incorporation = { title: 'Certificate of Incorporation', image: 'certificate-incorporation', width: 603, height: 994 }
+export const certificates = [1, 2, 3, 4].map((n) => ({ label: 'Company BR', link: `Certificate ${n}`, certificate: incorporation }))
+
 export const testingList = ['Specification confirmation', 'Certificate of Analysis', 'Microbiological testing', 'Pesticide residue testing', 'Heavy metals testing', 'Destination-specific testing']
 
 // Figma's mobile card still shows "Name".
 export const founder = { name: 'Sachith Nissanka', nameMobile: 'Name', role: 'Founder & Director', roleMobile: 'Founder', bio: 'Short professional bio and responsibility. Replace with verified founder information.' }
 
 export const contactDetails = [
-  { icon: 'phone', title: 'Name One', lines: ['+94 74 005 5791'] },
-  { icon: 'phone', title: 'Name tow', lines: ['+94 74 005 5791'] },
+  { icon: 'phone', title: 'Phone', lines: ['+94 74 005 5791'] },
   { icon: 'email', title: 'Email', lines: ['info@aygateceylon.com'] },
-  { icon: 'location', title: 'Address', lines: ['101/2, Wanatha Road,', 'Maharagama, Sri Lanka.'] },
+  { icon: 'location', title: 'Address', lines: ['101/2B, Wanatha Road,', 'Maharagama, Sri Lanka.'] },
 ]
 
 // Only the mobile product page still shows this table; desktop dropped it on Nov 5.

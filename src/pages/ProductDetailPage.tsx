@@ -2,11 +2,11 @@ import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { detailBody, legalLinks, otherProducts, productTable, whyChoose } from '../data/content'
 import { openLegal } from '../lib/legal'
-import { findProduct, shopProducts } from '../data/shop'
+import { findProduct, shopProducts, variantKey, variantPrice } from '../data/shop'
 import { useShop } from '../lib/shop'
 import { useAuth } from '../lib/auth'
 import { SaveButton } from '../components/shop/ShopBits'
-import { Button, Eyebrow, Icon, SlideIn, TypedHeading, VariantCard } from '../components/ui'
+import { Button, Eyebrow, Icon, OptionChip, SlideIn, TypedHeading, VariantCard } from '../components/ui'
 import { ProductCard, ProductCardCompact } from '../components/sections/ProductCard'
 import { QuoteModal } from '../components/sections/QuoteModal'
 import { productSeoForSlug, useSeo } from '../seo'
@@ -66,8 +66,9 @@ export function ProductDetailPage() {
   const [modal, setModal] = useState(false)
   const [thumb, setThumb] = useState(0)
   const [variant, setVariant] = useState(0)
+  const [size, setSize] = useState(0)
   const open = () => setModal(true)
-  const code = product.variants[variant].code
+  const code = variantKey(product.variants[variant].code, product.sizes[size])
   // Retail: Buy Now goes straight to checkout; Add to Cart opens the cart. Bulk still uses the quote form.
   const buyNow = () => {
     shop.addToCart(product.slug, code)
@@ -109,7 +110,12 @@ export function ProductDetailPage() {
             <div role="group" aria-labelledby="variant-label" className="mt-[18px] flex flex-wrap gap-[6px] max-lg:mt-[12px]">
               {product.variants.map((v, i) => <VariantCard key={v.code} active={variant === i} onClick={() => setVariant(i)} image={product.variantImage ?? product.image} label={v.code} />)}
             </div>
-            <p className="mt-[35px] text-[32px] leading-[32.3px] tracking-[0.04em] lg:-ml-[2px] max-lg:mt-[30px] max-lg:text-[20px] max-lg:leading-[20.2px]">{product.variants[variant].price.toLocaleString('en-US')} LKR +Tax <span className="align-middle text-p4 tracking-normal text-placeholder max-lg:text-p6">/ {product.pack}</span></p>
+            {/* Figma Nov 2026: quantity row added; price shows on its own, without tax or pack size. */}
+            <p id="size-label" className="mt-[21px] ml-px text-p4 max-lg:mt-[16px] max-lg:text-p6">Select Quantity</p>
+            <div role="group" aria-labelledby="size-label" className="mt-[18px] ml-[2px] flex items-center gap-[10px] max-lg:mt-[12px]">
+              {product.sizes.map((s, i) => <OptionChip key={s} active={size === i} onClick={() => setSize(i)} className={`text-[12px] leading-[15px] ${size === i ? '!h-[25px] !w-[48px]' : '!h-[23px] !w-[47px]'}`}>{s}</OptionChip>)}
+            </div>
+            <p className="mt-[36px] text-[32px] leading-[32.3px] tracking-[0.04em] lg:-ml-[2px] max-lg:mt-[30px] max-lg:text-[20px] max-lg:leading-[20.2px]">{variantPrice(product, code).toLocaleString('en-US')} LKR</p>
             <p className="mt-[9px] w-[476px] max-w-full text-p4 max-lg:mt-[12px] max-lg:text-p6">{summary}</p>
             <div className="mt-[25px] flex gap-[19px] max-lg:mt-[20px] max-lg:gap-[17px]">
               <Button onClick={buyNow} className={`w-[149px] ${buttonSm}`}>Buy Now</Button>

@@ -15,7 +15,7 @@ export const site = {
   email: 'info@aygateceylon.com',
   phone: '+94740055791',
   address: {
-    streetAddress: '101/2, Wanatha Road',
+    streetAddress: '101/2B, Wanatha Road',
     addressLocality: 'Maharagama',
     addressCountry: 'LK',
   },

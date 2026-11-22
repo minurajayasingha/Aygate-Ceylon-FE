@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { findProduct, formatLKR, lowestPrice, pricing, variantPrice } from '../../data/shop'
+import { findProduct, formatLKR, lowestPrice, pricing, variantLabel, variantPrice } from '../../data/shop'
 import { useShop, type DrawerTab } from '../../lib/shop'
 import { useOverlay } from '../../lib/useOverlay'
 import { Button, Icon } from '../ui'
@@ -87,7 +87,7 @@ function CartList() {
             <Link to={`/products/${p.slug}`}><img src={`/images/${p.image}.webp`} alt="" className="size-[84px] rounded-field object-cover" /></Link>
             <div className="min-w-0 flex-1">
               <Link to={`/products/${p.slug}`} className="block truncate font-serif text-h4 font-semibold hover:text-gold-deep">{p.name}</Link>
-              <p className="mt-[3px] text-p6 font-light text-placeholder">{l.variant} · {p.pack}</p>
+              <p className="mt-[3px] text-p6 font-light text-placeholder">{variantLabel(p, l.variant)}</p>
               <div className="mt-[10px] flex items-center justify-between">
                 <QtyStepper small value={l.qty} label={p.name} onChange={(n) => setQty(l.slug, l.variant, n)} />
                 <span className="text-p4 font-medium">{formatLKR(variantPrice(p, l.variant) * l.qty)}</span>

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { catalogue, productFilters, type Product } from '../data/content'
 import { findProduct } from '../data/shop'
@@ -31,6 +31,20 @@ function ProductGroup({ title, products, topClass }: { title: string; products: 
 export function ProductsPage() {
   useSeo(pageSeo('/products'))
   const [filter, setFilter] = useState(0)
+  // Mobile filter row: the 4 bars under it follow the scroll position, and tapping one scrolls there.
+  const filterRow = useRef<HTMLDivElement>(null)
+  const [rowStep, setRowStep] = useState(0)
+  const ROW_STEPS = 4
+  const onRowScroll = () => {
+    const el = filterRow.current
+    if (!el) return
+    const max = el.scrollWidth - el.clientWidth
+    setRowStep(max > 0 ? Math.round((el.scrollLeft / max) * (ROW_STEPS - 1)) : 0)
+  }
+  const scrollRowTo = (i: number) => {
+    const el = filterRow.current
+    if (el) el.scrollTo({ left: ((el.scrollWidth - el.clientWidth) * i) / (ROW_STEPS - 1), behavior: 'smooth' })
+  }
   const [params] = useSearchParams()
   const [search, setSearch] = useState(params.get('q') ?? '')
   const label = productFilters[filter]
@@ -60,10 +74,10 @@ export function ProductsPage() {
         mobile={{ height: 495, eyebrow: [20, 175], title: [20, 197] }}
       />
 
-      <section className="relative h-[200px] shadow-soft max-lg:h-[116px]">
+      <section className="relative h-[92px] shadow-soft max-lg:h-[116px]">
         <img src="/images/bg-leaf-filter.webp" alt="" loading="lazy" className="absolute inset-0 size-full object-cover max-lg:hidden" />
         <img src="/images/bg-leaf-m-filter.webp" alt="" loading="lazy" className="absolute inset-0 size-full object-cover lg:hidden" />
-        <div className="relative mx-auto flex max-w-[1440px] items-start px-[64px] pt-[71px] max-lg:hidden">
+        <div className="relative mx-auto flex max-w-[1440px] items-start px-[64px] pt-[20px] max-lg:hidden">
           <SlideIn className="shrink-0">
           <label className="flex h-[55px] w-[340px] items-center rounded-chip border border-gold pl-[46px] text-gold">
             <Icon name="search" size={16} className="mr-[14px]" />
@@ -77,15 +91,15 @@ export function ProductsPage() {
             </SlideIn>
           ))}
         </div>
-        <div className="no-scrollbar relative -ml-[7px] flex gap-[6px] overflow-x-auto pt-[24px] pl-0 lg:hidden">
+        <div ref={filterRow} onScroll={onRowScroll} className="no-scrollbar relative flex gap-[6px] overflow-x-auto scroll-px-[18px] px-[18px] pt-[24px] lg:hidden">
           {productFilters.map((f, i) => (
             <FilterChip key={i} active={filter === i} onClick={() => setFilter(i)} className={`${i === 0 ? 'h-[49px]' : 'h-[51px]'}`}>{f}</FilterChip>
           ))}
         </div>
-        <BarDots active={2} className="absolute top-[92px] left-1/2 -translate-x-1/2 lg:hidden" />
+        <BarDots count={ROW_STEPS} active={rowStep} onSelect={scrollRowTo} label="Filter row position" className="absolute top-[84px] left-1/2 -translate-x-1/2 lg:hidden" />
       </section>
 
-      <div className="mx-auto max-w-[1440px] px-[62px] pt-[45px] pb-[13px] max-lg:px-[18px] max-lg:pt-[11px] max-lg:pb-[53px]">
+      <div className="mx-auto max-w-[1440px] px-[62px] pt-[37px] pb-[13px] max-lg:px-[18px] max-lg:pt-[11px] max-lg:pb-[53px]">
         <ProductGroup title="Cinnamon Products" products={cinnamon} topClass="" />
         <ProductGroup title="Pepper & Spices" products={pepper} topClass="mt-[20px] max-lg:mt-[33px] [&>div]:lg:!mt-[20px]" />
       </div>

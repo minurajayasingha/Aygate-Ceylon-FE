@@ -23,13 +23,14 @@ export function VariantCard({ active, image, label, className = '', ...props }: 
     <button
       type="button"
       aria-pressed={active}
-      className={`group flex h-[89px] min-w-[78px] shrink-0 flex-col rounded-control border border-gold p-[2px] pb-0 transition-[background-color,color,scale] duration-300 ease-out active:scale-95 max-lg:h-[76px] max-lg:min-w-[66px] ${
+      title={label}
+      className={`group flex h-[89px] w-[78px] shrink-0 flex-col rounded-control border border-gold p-[2px] pb-0 transition-[background-color,color,scale] duration-300 ease-out active:scale-95 max-lg:h-[76px] max-lg:w-[66px] ${
         active ? 'bg-gold text-white' : 'text-ink hover:bg-gold/15'
       } ${className}`}
       {...props}
     >
       <img src={`/images/${image}.webp`} alt="" className="h-[66px] w-full rounded-control object-cover max-lg:h-[54px]" />
-      <span className="flex flex-1 items-center justify-center px-[4px] text-[10px] leading-[13px] font-bold whitespace-nowrap">{label}</span>
+      <span className="flex min-w-0 flex-1 items-center justify-center px-[2px] text-[10px] leading-[13px] font-bold"><span className="truncate">{label}</span></span>
     </button>
   )
 }

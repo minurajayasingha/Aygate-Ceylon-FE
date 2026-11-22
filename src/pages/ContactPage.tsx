@@ -5,6 +5,7 @@ import { Hero } from '../components/sections/Hero'
 import { pageSeo, useSeo } from '../seo'
 
 const prevent = (e: FormEvent) => e.preventDefault()
+const MAP_SRC = `https://maps.google.com/maps?q=${encodeURIComponent('Wanatha Road, Maharagama, Sri Lanka')}&z=15&output=embed`
 
 export function ContactPage() {
   useSeo(pageSeo('/contact'))
@@ -14,9 +15,9 @@ export function ContactPage() {
         image="hero-contact"
         eyebrow="CONTACT US"
         title="Request a quote or Product Sample"
-        body="From two friends with an interest in farming to a growing ambition to take Sri Lankan products to international buyers."
+        body="Aygate Ceylon connects selected Sri Lankan agricultural Products with international buyers through sourcing, Product coordination and export support."
         titleWidth={820}
-        bodyWidth={476}
+        bodyWidth={540}
         desktop={{ height: 481, eyebrow: [67, 243], title: [59, 270], body: [64, 416] }}
         mobile={{ height: 490, eyebrow: [18, 223], title: [18, 241], body: [21, 401] }}
       />
@@ -34,7 +35,7 @@ export function ContactPage() {
               <TextField label="Email" placeholder="email@gamil.com" type="email" labelClassName="lg:!pl-[18px]" className="lg:!px-[18px]" />
               <TextField label="Country" placeholder="Sri Lannka" />
               <TextField label="Destination" placeholder="Colombo" labelClassName="lg:!pl-[18px]" className="lg:!px-[18px]" />
-              <TextField label="WhatsApp" placeholder="+94" type="tel" />
+              <TextField label="WhatsApp" placeholder="WhatsApp Number" type="tel" />
               <div className="grid grid-cols-[184px_135px] gap-x-[11px] max-lg:grid-cols-[1fr_135px] lg:-mb-[3px] lg:pt-[3px]">
                 <SelectField label="Product" options={productOptions} />
                 <SelectField label="Quantity" options={quantityOptions} center labelClassName="!pl-[9px]" />
@@ -50,7 +51,7 @@ export function ContactPage() {
           </div>
         </div>
 
-        <div className="relative max-lg:h-[644px] max-lg:pt-[43px] lg:absolute lg:top-[72px] lg:left-[888px] lg:w-[452px]">
+        <div className="relative max-lg:h-[569px] max-lg:pt-[43px] lg:absolute lg:top-[72px] lg:left-[888px] lg:w-[452px]">
           <div className="max-lg:px-[18px]">
             <SlideIn from="right" i={0}>
               <Eyebrow size="md" mobileSize="sm">GET IN TOUCH</Eyebrow>
@@ -69,13 +70,26 @@ export function ContactPage() {
               </li>
             ))}
           </ul>
-          <SlideIn from="right" i={9} className="lg:absolute lg:top-[589px] lg:-left-[7px] max-lg:absolute max-lg:top-[551px] max-lg:left-1/2 max-lg:-translate-x-1/2">
+          <SlideIn from="right" i={9} className="lg:absolute lg:top-[514px] lg:-left-[7px] max-lg:absolute max-lg:top-[476px] max-lg:left-1/2 max-lg:-translate-x-1/2">
             <Button href="https://wa.me/94740055791" size="md" className="w-[442px] max-lg:!h-[46px] max-lg:w-[188px] max-lg:!text-[12px]">
               <span className="lg:hidden">WhatsApp</span>
               <span className="max-lg:hidden">Whatsapp Us</span>
             </Button>
           </SlideIn>
         </div>
+      </section>
+
+      {/* Map below the form. Figma's updated contact frame wasn't readable (API rate limit), so this follows the page's panel style. */}
+      <section className="mx-auto max-w-[1440px] px-[59px] pb-[80px] max-lg:px-[18px] max-lg:pt-[10px] max-lg:pb-[48px]">
+        <SlideIn from="up" kind="media">
+          <iframe
+            title="Aygate Ceylon location: 101/2B, Wanatha Road, Maharagama, Sri Lanka"
+            src={MAP_SRC}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="block h-[440px] w-full rounded-panel border border-gold shadow-soft max-lg:h-[300px]"
+          />
+        </SlideIn>
       </section>
     </>
   )

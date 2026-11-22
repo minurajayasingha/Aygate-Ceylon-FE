@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
-import { findProduct, totals, variantPrice, type DeliveryId } from '../data/shop'
+import { findProduct, totals, variantLabel, variantPrice, type DeliveryId } from '../data/shop'
 import { useAuth } from './auth'
 
 /**
@@ -190,7 +190,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   const placeOrder = useCallback(({ delivery, address, payment }: { delivery: DeliveryId; address: Address; payment: Payment }) => {
     const items: OrderItem[] = lines.map((l) => {
       const p = findProduct(l.slug)!
-      return { slug: p.slug, name: p.name, image: p.image, variant: l.variant, price: variantPrice(p, l.variant), qty: l.qty }
+      return { slug: p.slug, name: p.name, image: p.image, variant: variantLabel(p, l.variant), price: variantPrice(p, l.variant), qty: l.qty }
     })
     const order: Order = { id: orderId(), date: new Date().toISOString(), items, delivery, address, payment, status: 'Placed', ...totals(subtotal, delivery) }
     setData((d) => ({ ...d, orders: [order, ...d.orders] }))

@@ -60,7 +60,6 @@ export function AboutPage() {
           <SlideIn from="right" i={3} className="absolute top-[945px] left-[720px] w-[400px]"><p className="text-p6">{founder.bio}</p></SlideIn>
           <SlideIn from="right" i={4} className="absolute top-[1017px] left-[720px] flex gap-[10px]">
             <a href="#" aria-label="LinkedIn"><Icon name="linkedin-v1" size={28} /></a>
-            <a href="#" aria-label="LinkedIn"><Icon name="linkedin-v1" size={28} /></a>
           </SlideIn>
         </article>
 
@@ -73,7 +72,6 @@ export function AboutPage() {
           <p className="absolute top-[213px] left-[25px] text-p8 font-light">{founder.roleMobile}</p>
           <p className="absolute top-[239px] left-[25px] w-[177px] text-p8">{founder.bio}</p>
           <div className="absolute top-[310px] left-[25px] flex gap-[9px]">
-            <a href="#" aria-label="LinkedIn"><Icon name="linkedin-v1" size={26} /></a>
             <a href="#" aria-label="LinkedIn"><Icon name="linkedin-v1" size={26} /></a>
           </div>
         </article>

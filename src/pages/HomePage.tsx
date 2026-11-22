@@ -182,7 +182,7 @@ export function HomePage() {
         eyebrow="PURE FLAVOUR. REAL ORIGINS."
         eyebrowSize="lg"
         titleSize="h1"
-        title={<>Authentic <br className="lg:hidden" />Sri Lankan Cinnamon, Pepper & Tea for Global Buyers</>}
+        title={<>Authentic <br className="lg:hidden" />Sri Lankan True Cinnamon, Pepper & Tea for Global Buyers</>}
         body="Aygate Ceylon sources and supplies selected Sri Lankan spices and teas for international buyers, with practical support for product specifications, packing and export requirements."
         titleWidth={648}
         bodyWidth={476}
@@ -228,7 +228,7 @@ export function HomePage() {
         <div className="mx-auto max-w-[1440px] px-[64px] max-lg:px-0">
           <div className="max-lg:px-[18px]">
             <div {...slide(0)}><Eyebrow size="md" mobileSize="md" className="text-gold max-lg:text-gold-muted">Core Products</Eyebrow></div>
-            <TypedHeading running={families.inView} className="mt-[11px] font-serif text-h2 font-medium max-lg:mt-[3px] max-lg:text-h3">Product Families</TypedHeading>
+            <TypedHeading running={families.inView} className="mt-[11px] font-serif text-h2 font-medium max-lg:mt-[3px] max-lg:text-h3">True Ceylon Products</TypedHeading>
           </div>
           <ProductCarouselDesktop start={families.inView} />
           <div {...slide(1, 'right', 'card')} className="lg:hidden"><ProductCarouselMobile /></div>

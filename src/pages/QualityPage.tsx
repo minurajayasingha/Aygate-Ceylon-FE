@@ -1,13 +1,18 @@
-import { qualitySteps, testingList, traceServices } from '../data/content'
+import { useCallback, useState } from 'react'
+import { certificates, qualitySteps, testingList, traceServices } from '../data/content'
 import { Button, Eyebrow, Icon, SlideIn, TypedHeading } from '../components/ui'
 import { Hero } from '../components/sections/Hero'
+import { CertificateModal, type Certificate } from '../components/sections/CertificateModal'
 import { ServiceCard, ServiceCardMobile } from '../components/sections/ServiceCard'
 import { pageSeo, useSeo } from '../seo'
 
 export function QualityPage() {
   useSeo(pageSeo('/quality'))
+  const [certificate, setCertificate] = useState<Certificate | null>(null)
+  const closeCertificate = useCallback(() => setCertificate(null), [])
   return (
     <>
+      <CertificateModal certificate={certificate} onClose={closeCertificate} />
       <Hero
         image="hero-quality"
         eyebrow="TRUST & DOCUMENTATION"
@@ -33,8 +38,8 @@ export function QualityPage() {
           </SlideIn>
           <SlideIn i={3}>
           <ul className="mt-[49px] ml-[47px] list-disc space-y-[17px] text-p1 font-light marker:text-[12px] max-lg:mt-[22px] max-lg:ml-[19px] max-lg:space-y-[25px] max-lg:text-p6">
-            {[1, 2, 3, 4].map((i) => (
-              <li key={i}>Company BR - <a href="#" className="underline hover:text-gold">Certificate 1</a></li>
+            {certificates.map((c) => (
+              <li key={c.link}>{c.label} - <button type="button" onClick={() => setCertificate(c.certificate)} className="underline hover:text-gold">{c.link}</button></li>
             ))}
           </ul>
           </SlideIn>
