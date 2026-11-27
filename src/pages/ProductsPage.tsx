@@ -5,7 +5,6 @@ import { findProduct } from '../data/shop'
 import { BarDots, FilterChip, Icon, SlideIn, TypedHeading } from '../components/ui'
 import { Hero } from '../components/sections/Hero'
 import { ProductCard, ProductCardCompact } from '../components/sections/ProductCard'
-import { JoinSection } from '../components/sections/JoinSection'
 import { pageSeo, useSeo } from '../seo'
 
 const chipWidths = ['w-[181px]', 'w-[170px]', 'w-[147px]', 'w-[177px]', 'w-[177px]']
@@ -99,12 +98,10 @@ export function ProductsPage() {
         <BarDots count={ROW_STEPS} active={rowStep} onSelect={scrollRowTo} label="Filter row position" className="absolute top-[84px] left-1/2 -translate-x-1/2 lg:hidden" />
       </section>
 
-      <div className="mx-auto max-w-[1440px] px-[62px] pt-[37px] pb-[13px] max-lg:px-[18px] max-lg:pt-[11px] max-lg:pb-[53px]">
+      <div className="mx-auto max-w-[1440px] px-[62px] pt-[37px] pb-[80px] max-lg:px-[18px] max-lg:pt-[11px] max-lg:pb-[53px]">
         <ProductGroup title="Cinnamon Products" products={cinnamon} topClass="" />
         <ProductGroup title="Pepper & Spices" products={pepper} topClass="mt-[20px] max-lg:mt-[33px] [&>div]:lg:!mt-[20px]" />
       </div>
-
-      <JoinSection wide />
     </>
   )
 }
