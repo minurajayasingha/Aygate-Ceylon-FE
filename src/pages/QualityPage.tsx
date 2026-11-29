@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { certificates, qualitySteps, testingList, traceServices } from '../data/content'
+import { certificates, qualityControlList, qualitySteps, traceServices } from '../data/content'
 import { Button, Eyebrow, Icon, SlideIn, TypedHeading } from '../components/ui'
 import { Hero } from '../components/sections/Hero'
 import { CertificateModal, type Certificate } from '../components/sections/CertificateModal'
@@ -15,43 +15,45 @@ export function QualityPage() {
       <CertificateModal certificate={certificate} onClose={closeCertificate} />
       <Hero
         image="hero-quality"
-        eyebrow="TRUST & DOCUMENTATION"
-        title="Quality, Documentation & Traceability"
-        body="For international buyers, product quality is only part of the equation. Documentation, consistency and traceability matter too."
+        eyebrow="QUALITY & ASSURANCE"
+        title="Quality You Can Trust"
+        body="We ensure quality, compliance and transparent documentation throughout every export."
         titleWidth={984}
         bodyWidth={542}
         desktop={{ height: 481, eyebrow: [67, 243], title: [59, 270], body: [64, 352] }}
-        mobile={{ height: 495, eyebrow: [20, 184], title: [20, 209], body: [18, 366] }}
+        mobile={{ height: 495, eyebrow: [20, 184], title: [20, 209], body: [18, 318] }}
       />
 
-      <section className="relative mx-auto max-w-[1440px] lg:h-[565px] max-lg:h-[710px] max-lg:px-[18px]">
-        <div className="absolute top-[92px] left-[65px] max-lg:static max-lg:pt-[29px]">
+      {/* Figma "Quality" 652:150 (2026-11-25): certificate cards replace the old list; Testing became Quality Control. */}
+      <section className="relative mx-auto max-w-[1440px] lg:h-[705px] max-lg:px-[18px] max-lg:pt-[29px] max-lg:pb-[40px]">
+        <div className="lg:absolute lg:top-[92px] lg:left-[65px]">
           <SlideIn>
-            <Eyebrow className="text-gold max-lg:hidden">CERTIFICATIONS</Eyebrow>
-            <Eyebrow mobileSize="md" className="text-gold lg:hidden">THE AYGATE APPROACH</Eyebrow>
-            <h2 className="mt-[4px] -ml-px font-serif text-h2 font-medium whitespace-nowrap max-lg:hidden">Show proof — only when verified.</h2>
-            <h2 className="mt-[5px] w-[362px] max-w-full font-serif text-h3 leading-[34.9px] font-medium lg:hidden">A Sri Lankan sourcing partner built by two friends.</h2>
+            <Eyebrow mobileSize="md" className="text-gold">CERTIFICATIONS &amp; COMPLIANCE</Eyebrow>
+            <h2 className="mt-[4px] font-serif text-h2 font-medium lg:-ml-px lg:whitespace-nowrap max-lg:mt-[5px] max-lg:w-[362px] max-lg:max-w-full max-lg:text-h3 max-lg:leading-[34.9px]">Our Credentials. Your Confidence.</h2>
           </SlideIn>
           <SlideIn i={2}>
-            <p className="mt-[17px] ml-[2px] w-[625px] text-p3 font-light max-lg:hidden">Each certificate card should show certificate name, issuing body, number where appropriate, validity/expiry date, scope and a View Certificate action.</p>
-            <p className="mt-[15px] w-[350px] max-w-full text-p8 font-light lg:hidden">We connect selected Sri Lankan agricultural products with the practical requirements of importers, distributors, manufacturers and brands.</p>
-          </SlideIn>
-          <SlideIn i={3}>
-          <ul className="mt-[49px] ml-[47px] list-disc space-y-[17px] text-p1 font-light marker:text-[12px] max-lg:mt-[22px] max-lg:ml-[19px] max-lg:space-y-[25px] max-lg:text-p6">
-            {certificates.map((c) => (
-              <li key={c.link}>{c.label} - <button type="button" onClick={() => setCertificate(c.certificate)} className="underline hover:text-gold">{c.link}</button></li>
-            ))}
-          </ul>
+            <p className="mt-[17px] ml-[2px] w-[625px] text-p3 font-light max-lg:mt-[15px] max-lg:ml-0 max-lg:w-[350px] max-lg:max-w-full max-lg:text-p8">We maintain transparent business practices through verified business registration and relevant quality, safety and regulatory certifications.</p>
           </SlideIn>
         </div>
 
-        <SlideIn from="right" i={1} className="absolute top-[54px] left-[964px] max-lg:top-[353px] max-lg:left-1/2 max-lg:-translate-x-1/2">
-        <aside className="relative h-[481px] w-[409px] rounded-panel border border-gold bg-ivory pt-[23px] pl-[44px] max-lg:h-[319px] max-lg:w-[335px] max-lg:pt-[24px] max-lg:pl-0 lg:bg-transparent">
-          <h2 className="font-serif text-h2 font-medium max-lg:text-center max-lg:text-h3">Testing</h2>
-          <ul className="mt-[17px] -ml-[8px] list-disc pl-[35px] text-[23px] leading-[44.4px] font-light marker:text-[14px] max-lg:mt-[25px] max-lg:ml-[87px] max-lg:pl-0 max-lg:text-[12px] max-lg:leading-[23.2px] max-lg:marker:text-[10px]">
-            {testingList.map((t) => <li key={t} className="whitespace-nowrap">{t}</li>)}
+        <div className="flex gap-[24px] lg:absolute lg:top-[245px] lg:left-[67px] max-lg:mt-[22px] max-lg:justify-center">
+          {certificates.map((c, i) => (
+            <SlideIn key={c.label} i={3 + i} kind="card">
+              <button type="button" onClick={() => setCertificate(c.certificate)} aria-label={`View ${c.label}`} className="group relative block h-[351px] w-[300px] overflow-hidden rounded-[24px] bg-white text-left shadow-feature transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[4px] hover:shadow-[0_10px_18px_rgb(0_0_0/0.15)] max-lg:h-[293px] max-lg:w-[250px]">
+                <img src={`/images/${c.certificate.image}.webp`} alt="" loading="lazy" className="absolute inset-x-0 top-0 h-[281px] w-full object-cover object-top blur-[1.5px] transition-[filter] duration-500 group-hover:blur-none max-lg:h-[235px]" />
+                <span className="absolute inset-x-0 bottom-0 flex h-[70px] items-center justify-center bg-[#f4e7d7] px-[40px] text-center font-serif text-[21px] leading-[21px] max-lg:h-[58px] max-lg:text-[18px] max-lg:leading-[18px]">{c.label}</span>
+              </button>
+            </SlideIn>
+          ))}
+        </div>
+
+        <SlideIn from="right" i={1} className="lg:absolute lg:top-[54px] lg:left-[964px] max-lg:mt-[30px] max-lg:flex max-lg:justify-center">
+        <aside className="relative w-[409px] rounded-panel border border-gold bg-ivory pt-[27px] pb-[44px] pl-[44px] lg:h-[481px] max-lg:w-[335px] max-lg:pt-[24px] max-lg:pb-[24px] max-lg:pl-0">
+          <h2 className="font-serif text-h3 font-medium uppercase max-lg:text-center max-lg:text-[24px] max-lg:leading-[24px]">Quality Control</h2>
+          <ul className="mt-[30px] -ml-[8px] list-disc pl-[35px] text-[23px] leading-[44.4px] font-light marker:text-[14px] max-lg:mt-[20px] max-lg:ml-[60px] max-lg:pl-0 max-lg:text-[14px] max-lg:leading-[28px] max-lg:marker:text-[10px]">
+            {qualityControlList.map((t) => <li key={t} className="whitespace-nowrap">{t}</li>)}
           </ul>
-          <Button to="/contact" className="mt-[24px] w-[321px] max-lg:absolute max-lg:top-[241px] max-lg:left-[100px] max-lg:mt-0 max-lg:!h-[46px] max-lg:w-[122px] max-lg:!text-[12px]">Contact Us</Button>
+          <Button to="/contact" className="mt-[24px] w-[321px] max-lg:mx-auto max-lg:mt-[20px] max-lg:!flex max-lg:!h-[46px] max-lg:w-[160px] max-lg:!text-[12px]">Contact Us</Button>
         </aside>
         </SlideIn>
       </section>

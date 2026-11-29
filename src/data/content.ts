@@ -126,11 +126,12 @@ export const qualitySteps = [
   { n: 3, title: 'Monitor', text: 'Supplier performance is monitored over time.', iconX: 56, textX: 169 },
 ]
 
-// Quality page certificate list. Only the Certificate of Incorporation is real; the other rows reuse it until Aygate sends the rest.
-const incorporation = { title: 'Certificate of Incorporation', image: 'certificate-incorporation', width: 603, height: 994 }
-export const certificates = [1, 2, 3, 4].map((n) => ({ label: 'Company BR', link: `Certificate ${n}`, certificate: incorporation }))
+// Quality page certificate cards (Figma "Quality" 652:150). Add a card here when Aygate sends another certificate.
+export const certificates = [
+  { label: 'Aygate Ceylon Business Registration', certificate: { title: 'Certificate of Incorporation', image: 'certificate-incorporation', width: 603, height: 994 } },
+]
 
-export const testingList = ['Specification confirmation', 'Certificate of Analysis', 'Microbiological testing', 'Pesticide residue testing', 'Heavy metals testing', 'Destination-specific testing']
+export const qualityControlList = ['Product Specification Testing', 'Chemical Analysis', 'Microbiological testing', 'Pesticide Residue Analysis', 'Heavy Metal Analysis', 'Tea Quality Evaluation']
 
 // Figma's mobile card still shows "Name".
 export const founder = { name: 'Sachith Nissanka', nameMobile: 'Name', role: 'Founder & Director', roleMobile: 'Founder', bio: 'Short professional bio and responsibility. Replace with verified founder information.' }
